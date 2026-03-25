@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+                "primary": "#4f46e5", // Electric blue feel
+                "accent-blue": "#3b82f6",
+                "on-surface": "#ffffff",
+                "background": "#020617",
+            },
+            fontFamily: {
+              "headline": ["Noto Serif", "serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #ffffff;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        /* Aurora-like background effect */
+        .aurora-bg {
+            background: radial-gradient(circle at 50% -20%, #0c1a4d 0%, #020617 80%);
+            position: relative;
+        }
+        
+        .aurora-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 5%,
+                rgba(59, 130, 246, 0.05) 10%,
+                transparent 15%
+            );
+            pointer-events: none;
+        }
+
+        .aurora-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to right, 
+                transparent 0%, 
+                rgba(59, 130, 246, 0.1) 20%, 
+                rgba(59, 130, 246, 0.2) 50%, 
+                rgba(59, 130, 246, 0.1) 80%, 
+                transparent 100%);
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        /* Vertical streaks from IMAGE_4 */
+        .streaks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 80px 100%;
+            z-index: 1;
+        }
+
+        .btn-neon {
+            background-color: #4338ca;
+            color: white;
+            box-shadow: 0 0 15px rgba(67, 56, 202, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-neon:hover {
+            background-color: #4f46e5;
+            box-shadow: 0 0 25px rgba(79, 70, 229, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-white {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-white:hover {
+            border-color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-nav-pill {
+            background: rgba(2, 6, 23, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1, h2, h3, .serif-italic {
+            font-family: 'Noto Serif', serif;
+        }
+    </style>
+</head>
+<body class="selection:bg-indigo-500/30 selection:text-white">
+<!-- TopNavBar: Floating Pill Design -->
+<nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-50 glass-nav-pill rounded-full px-4 py-2">
+<div class="flex justify-between items-center w-full px-4 md:px-6">
+<div class="text-xl md:text-2xl font-serif italic text-white tracking-tight">hearMD</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-white text-sm font-semibold" href="#">Solutions</a>
+<a class="text-white/60 text-sm font-medium hover:text-white transition-colors duration-300" href="#">Intelligence</a>
+<a class="text-white/60 text-sm font-medium hover:text-white transition-colors duration-300" href="#">White-label</a>
+<a class="text-white/60 text-sm font-medium hover:text-white transition-colors duration-300" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-4 md:gap-6">
+<button class="hidden lg:block text-white/80 font-semibold text-xs md:text-sm hover:text-white transition-colors">Book a Demo</button>
+<button class="btn-neon px-5 md:px-6 py-2 rounded-full font-semibold text-xs md:text-sm">
+                    Get Started
+                </button>
+</div>
+</div>
+</nav>
+<main class="aurora-bg">
+<div class="aurora-glow"></div>
+<div class="streaks"></div>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex flex-col items-center justify-center px-8 max-w-screen-2xl mx-auto z-10 text-center pt-24">
+<div class="max-w-4xl">
+<div class="flex items-center justify-center gap-2 mb-8 bg-white/5 w-fit mx-auto px-4 py-1.5 rounded-full border border-white/10">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-slate-400 border border-slate-900"></div>
+<div class="w-6 h-6 rounded-full bg-slate-500 border border-slate-900"></div>
+<div class="w-6 h-6 rounded-full bg-slate-600 border border-slate-900"></div>
+</div>
+<p class="text-[0.75rem] font-medium text-white/60">Trusted By 500+ Clinicians</p>
+</div>
+<h1 class="text-5xl md:text-7xl lg:text-8xl tracking-tight leading-[1.05] text-white mb-8">
+                    The Invisible <span class="serif-italic italic font-normal">Infrastructure</span> for Clinical Excellence.
+                </h1>
+<p class="text-xl text-white/60 max-w-2xl mx-auto mb-12 leading-relaxed">
+                    Designed for high-stakes medical environments. We curate the clinical narrative so you can curate the patient experience.
+                </p>
+<div class="flex flex-col sm:row items-center justify-center gap-4">
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="btn-neon px-8 py-4 rounded-full font-bold flex items-center gap-3 transition-all duration-300 group">
+                            Book a Clinical Demo
+                            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="btn-outline-white px-8 py-4 rounded-full font-bold">
+                            View Sample Outputs
+                        </button>
+</div>
+</div>
+</div>
+<!-- Trusted By Section (Social Proof) -->
+<div class="mt-32 w-full pt-12 border-t border-white/5">
+<div class="flex flex-wrap justify-between items-center gap-8 opacity-40 grayscale transition-opacity hover:opacity-60">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white">medical_services</span>
+<span class="font-bold tracking-tighter text-xl">ACME CLINIC</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white">ecg</span>
+<span class="font-bold tracking-tighter text-xl">CELESTIAL</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white">stethoscope</span>
+<span class="font-bold tracking-tighter text-xl">ECHO VALLEY</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white">microscope</span>
+<span class="font-bold tracking-tighter text-xl">QUANTUM</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-bold tracking-tighter text-xl italic underline decoration-2">PULSE</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Problem vs Advantage -->
+<section class="bg-[#020617] py-32 px-8 relative z-10">
+<div class="max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div>
+<h2 class="text-4xl md:text-5xl mb-12 tracking-tight text-white">The Conventional <span class="italic font-normal text-white/40">Struggle</span></h2>
+<div class="space-y-8">
+<div class="flex gap-6 items-start">
+<span class="material-symbols-outlined text-red-500 mt-1">error_outline</span>
+<div>
+<h3 class="text-xl font-bold font-body mb-2 text-white">Fragmented Dictation</h3>
+<p class="text-white/50 leading-relaxed">Hours spent wrestling with clunky voice-to-text that fails to capture the clinical nuance of a complex diagnosis.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<span class="material-symbols-outlined text-red-500 mt-1">error_outline</span>
+<div>
+<h3 class="text-xl font-bold font-body mb-2 text-white">Administrative Burnout</h3>
+<p class="text-white/50 leading-relaxed">The "pajama time" phenomenon—physicians spending their evenings manually entering data into rigid EMR fields.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white/5 p-12 rounded-2xl border border-white/10 backdrop-blur-sm shadow-2xl">
+<h2 class="text-4xl md:text-5xl mb-12 tracking-tight text-white">The hearMD <span class="italic font-normal text-indigo-400">Advantage</span></h2>
+<div class="space-y-8">
+<div class="flex gap-6 items-start">
+<span class="material-symbols-outlined text-indigo-400 mt-1">check_circle</span>
+<div>
+<h3 class="text-xl font-bold font-body mb-2 text-white">Ambient Precision</h3>
+<p class="text-white/50 leading-relaxed">Our intelligence sits silently in the background, weaving dialogue into structured, authoritative clinical summaries.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<span class="material-symbols-outlined text-indigo-400 mt-1">check_circle</span>
+<div>
+<h3 class="text-xl font-bold font-body mb-2 text-white">Prestige Outputs</h3>
+<p class="text-white/50 leading-relaxed">Generate editorial-grade PDF summaries that reflect the high standards of your private clinical practice.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Core Features -->
+<section class="py-32 px-8 max-w-screen-2xl mx-auto relative z-10">
+<div class="mb-24 text-center">
+<p class="uppercase tracking-[0.2em] text-[0.6875rem] font-bold text-indigo-400 mb-4">Precision Engineering</p>
+<h2 class="text-5xl md:text-6xl tracking-tight text-white">Curated Tools for the <span class="italic font-normal text-indigo-400">Modern Clinician</span>.</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Ambient Intelligence Card -->
+<div class="md:col-span-8 bg-white/5 border border-white/10 rounded-2xl p-12 flex flex-col justify-between group overflow-hidden relative">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-4xl text-indigo-400 mb-8" data-weight="fill">neurology</span>
+<h3 class="text-3xl text-white mb-4">Ambient Intelligence</h3>
+<p class="text-white/50 max-w-md text-lg">Sophisticated AI that understands clinical context, filtering noise from medical necessity without ever interrupting the patient-doctor bond.</p>
+</div>
+<div class="mt-12 relative z-10">
+<div class="h-64 rounded-xl overflow-hidden border border-white/10">
+<img class="w-full h-full object-cover opacity-50 transition-transform duration-500 group-hover:scale-110" data-alt="Abstract visualization of flowing digital data" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOd472j8YMTpnKiWp4KR5TjcZE0r_P6_1Bpkybp7lBh2Rj4J2uUW_jL9pFrn7NtZUctv0MLzxRHEv4rpjsTjO9XNvSJDOpMo1270lf_OwV9OheNK7DKMELAG52b_roJ9OWdSPkhUXbmWbqBoVxGz8zNMkIvlxxwl5JwiN0_4142kbgawNqd8fZrbza_qWYj6VhDAMjlzpcd8Np-SAqJrDc3yQzJsNrk_zNvrl5PLP4Q6X0j-mnRjz6zJ-pBhnajQ3Q9v2r-MsYT80"/>
+</div>
+</div>
+</div>
+<!-- Polished Outputs Card -->
+<div class="md:col-span-4 btn-neon rounded-2xl p-10 flex flex-col justify-center text-center shadow-2xl relative">
+<div class="absolute inset-0 bg-white/5 opacity-20 pointer-events-none"></div>
+<span class="material-symbols-outlined text-6xl mb-6 mx-auto">picture_as_pdf</span>
+<h3 class="text-3xl font-serif mb-6 text-white">Polished PDF Exports</h3>
+<p class="text-white/80 text-lg leading-relaxed">Transform messy consults into beautifully typeset documents. Ready for insurance, referrals, or patient records in seconds.</p>
+<button class="mt-8 border border-white/20 bg-white/10 hover:bg-white/20 px-6 py-2.5 rounded-full font-bold text-sm transition-all">Download Samples</button>
+</div>
+<!-- Smart Prescription Engine -->
+<div class="md:col-span-4 bg-[#0a0f20] border border-white/10 rounded-2xl p-10">
+<h3 class="text-2xl text-white mb-4">Smart Prescription Engine</h3>
+<p class="text-white/50 mb-10">Search and format pharmacopoeia entries instantly with our integrated clinical database.</p>
+<div class="space-y-3">
+<div class="h-12 bg-white/5 border border-white/10 rounded-lg flex items-center px-4 text-sm text-white/40">Search medication...</div>
+<div class="p-3 bg-indigo-500/10 border border-indigo-500/30 rounded-lg text-sm flex justify-between items-center">
+<span class="font-semibold text-white">Amoxicillin 500mg</span>
+<span class="text-xs uppercase tracking-widest text-indigo-400 font-bold">Verified</span>
+</div>
+</div>
+</div>
+<!-- White-label Card -->
+<div class="md:col-span-8 bg-white/5 border border-white/10 rounded-2xl p-12 relative overflow-hidden flex flex-col md:flex-row gap-12 items-center">
+<div class="md:w-1/2">
+<h3 class="text-3xl text-white mb-6">White-label <span class="italic font-normal text-indigo-400">Integrity</span></h3>
+<p class="text-white/50 text-lg">hearMD was designed to vanish. Customize every touchpoint with your clinic's brand, ensuring your patients see you—not the software.</p>
+<button class="mt-8 btn-outline-white px-6 py-2.5 rounded-full font-bold text-sm">Configure Brand</button>
+</div>
+<div class="md:w-1/2 bg-white/5 p-8 rounded-xl border border-white/10 w-full">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-indigo-400">palette</span>
+</div>
+<span class="text-sm font-bold uppercase tracking-widest text-white/80">Clinic Brand Profile</span>
+</div>
+<div class="space-y-3">
+<div class="w-full h-2 bg-indigo-500 rounded-full"></div>
+<div class="w-3/4 h-2 bg-white/10 rounded-full"></div>
+<div class="w-1/2 h-2 bg-white/10 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-40 px-8 relative z-10 overflow-hidden">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-indigo-600/10 blur-[120px] rounded-full"></div>
+<div class="max-w-4xl mx-auto text-center relative z-20">
+<h2 class="text-5xl md:text-7xl mb-12 tracking-tight text-white">Ready to reclaim clinical <span class="serif-italic italic font-normal text-indigo-400">presence</span>?</h2>
+<p class="text-xl text-white/60 mb-12">Join an elite tier of medical practices prioritizing excellence over administration.</p>
+<div class="flex flex-col md:flex-row justify-center gap-6">
+<button class="btn-neon text-white px-10 py-5 rounded-full font-bold text-lg">Book a Clinical Demo</button>
+<button class="btn-outline-white text-white px-10 py-5 rounded-full font-bold text-lg">Speak with an Expert</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-white/5 bg-[#020617] relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 px-12 py-16 max-w-screen-2xl mx-auto">
+<div>
+<div class="text-xl font-serif text-white mb-6">hearMD</div>
+<p class="text-white/40 max-w-xs leading-relaxed">The premier intelligence layer for modern medical specialists and high-end clinical practices.</p>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="space-y-4">
+<p class="uppercase tracking-widest text-[0.6875rem] font-bold text-white/30">Legal</p>
+<ul class="space-y-3">
+<li><a class="text-white/50 hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-white/50 hover:text-white transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<p class="uppercase tracking-widest text-[0.6875rem] font-bold text-white/30">Compliance</p>
+<ul class="space-y-3">
+<li><a class="text-white/50 hover:text-white transition-colors" href="#">Security Compliance</a></li>
+<li><a class="text-white/50 hover:text-white transition-colors" href="#">Clinical Standards</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-screen-2xl mx-auto px-12 py-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="text-white/30 text-sm">© 2024 hearMD Clinical Systems. All rights reserved.</span>
+<div class="flex gap-6 opacity-30">
+<span class="material-symbols-outlined text-white">medical_services</span>
+<span class="material-symbols-outlined text-white">security</span>
+<span class="material-symbols-outlined text-white">verified_user</span>
+</div>
+</div>
+</footer>
+</body></html>
